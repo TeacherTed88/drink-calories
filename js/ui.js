@@ -118,7 +118,7 @@ export function createUI(actions) {
 
     for (const j of mine) {
       const { row, info } = drinkRowShell(drinks[j]);
-      info.append(el('div', 'serv num', `${drinks[j].serving} · ${data.kcal[j]} kcal`));
+      info.append(el('div', 'serv num', `${drinks[j].serving} · ${data.kcal[j] != null ? data.kcal[j] : drinks[j].kcal} kcal`));
       const ctl = el('div', 'ctl');
       if (listEditMode) {
         const rm = el('button', 'cbtn rm', '✕');
@@ -221,7 +221,7 @@ export function createUI(actions) {
         !data.myDrinks.includes(index));
     for (const { drink, index: j } of here) {
       const { row, info } = drinkRowShell(drinks[j]);
-      info.append(el('div', 'serv num', `${drink.serving} · ${data.kcal[j]} kcal`));
+      info.append(el('div', 'serv num', `${drink.serving} · ${data.kcal[j] != null ? data.kcal[j] : drink.kcal} kcal`));
       const add = el('button', 'addbtn', '＋ Add');
       add.onclick = () => actions.onAddToMine(j);
       row.append(info, add);
@@ -430,7 +430,7 @@ export function createUI(actions) {
       const row = el('div', 'edrow');
       row.innerHTML =
         `<span style="flex:1">${drink.name} <span class="serv num">(${drink.serving})</span></span>` +
-        `<input type="number" inputmode="numeric" min="0" step="5" value="${data.kcal[j]}"><span class="serv">kcal</span>`;
+        `<input type="number" inputmode="numeric" min="0" step="5" value="${data.kcal[j] != null ? data.kcal[j] : drink.kcal}"><span class="serv">kcal</span>`;
       row.querySelector('input').onchange = (event) => {
         const value = Math.round(parseFloat(event.target.value));
         if (Number.isFinite(value) && value >= 0 && value <= 2000) {

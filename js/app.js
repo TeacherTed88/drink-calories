@@ -68,6 +68,12 @@ function loadUserLog(user) {
   if (!Array.isArray(loaded.myDrinks) || loaded.myDrinks.length === 0) {
     loaded.myDrinks = [...DEFAULT_MY_DRINKS];
   }
+  // Catalog grew (new drinks appended) — grow the stored kcal array so new
+  // indexes resolve instead of showing undefined. Existing entries untouched.
+  if (!Array.isArray(loaded.kcal) || loaded.kcal.length < DRINKS.length) {
+    loaded.kcal = DRINKS.map((drink, j) =>
+      (Array.isArray(loaded.kcal) && typeof loaded.kcal[j] === 'number') ? loaded.kcal[j] : drink.kcal);
+  }
   // List order freezes weekly (computed at Monday rollover). Older logs have
   // no stored order yet — compute one now from their history and freeze it.
   if (!Array.isArray(loaded.myOrder) || loaded.myOrder.length === 0) {
