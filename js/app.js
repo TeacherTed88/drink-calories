@@ -74,6 +74,14 @@ function loadUserLog(user) {
     loaded.kcal = DRINKS.map((drink, j) =>
       (Array.isArray(loaded.kcal) && typeof loaded.kcal[j] === 'number') ? loaded.kcal[j] : drink.kcal);
   }
+  // Same for the week matrix — new drink indexes must read 0, not null.
+  if (!Array.isArray(loaded.week) || loaded.week.length !== 7 ||
+      !Array.isArray(loaded.week[0]) || loaded.week[0].length < DRINKS.length) {
+    loaded.week = Array.from({ length: 7 }, (_, i) =>
+      DRINKS.map((_, j) =>
+        (Array.isArray(loaded.week) && Array.isArray(loaded.week[i]) && typeof loaded.week[i][j] === 'number')
+          ? loaded.week[i][j] : 0));
+  }
   // List order freezes weekly (computed at Monday rollover). Older logs have
   // no stored order yet — compute one now from their history and freeze it.
   if (!Array.isArray(loaded.myOrder) || loaded.myOrder.length === 0) {

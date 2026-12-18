@@ -170,7 +170,8 @@ export const DRINKS = [
 { name: 'Singha Light 胜狮轻啤',           serving: '620 ml bottle',    kcal: 235, grams: 22, path: ['intl','asia','thailand'] },
   { name: 'Federbräu เฟดเดอร์บรอย',          serving: '620 ml bottle · ~\u0e3f69', kcal: 250, grams: 25, path: ['intl','asia','thailand'] },
   // ---- Thai spirits (Thai-market bottles; ABV verified via brewery/WWA data) ----
-  { name: 'SangSom แสงโสม 300 bottle',    serving: '300 ml bottle',    kcal: 660,  grams: 95,  path: ['intl','asia','thailand'] },
+    { name: 'SangSom แสงโสม (1 shot)',   serving: '1 shot · 45 ml', kcal: 100, grams: 14, path: ['intl','asia','thailand'] },
+{ name: 'SangSom แสงโสม 300 bottle',    serving: '300 ml bottle',    kcal: 660,  grams: 95,  path: ['intl','asia','thailand'] },
   { name: 'SangSom แสงโสม 350 bottle',    serving: '350 ml bottle',    kcal: 770,  grams: 110, path: ['intl','asia','thailand'] },
   { name: 'SangSom แสงโสม 700 bottle',    serving: '700 ml bottle',    kcal: 1540, grams: 220, path: ['intl','asia','thailand'] },
   { name: 'Mekhong แม่โขง 350 bottle',    serving: '350 ml bottle',    kcal: 680,  grams: 97,  path: ['intl','asia','thailand'] },

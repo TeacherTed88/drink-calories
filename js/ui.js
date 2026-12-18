@@ -126,8 +126,9 @@ export function createUI(actions) {
         rm.onclick = () => actions.onRemoveFromMine(j);
         ctl.append(rm);
       }
+      const loggedCount = data.week[selectedDay][j] || 0;
       ctl.append(createCounter(
-        data.week[selectedDay][j],
+        loggedCount,
         () => onDecrement(j),
         () => onIncrement(j)
       ));

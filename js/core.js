@@ -81,6 +81,20 @@ export function rolloverWeek(data, todayKey) {
   // The personal-list order is computed ONCE per week, here, from the week
   // that just ended — mid-week taps never reshuffle the list (user request).
   const width = data.week[0].length;
+
+  // Archived week matrices may be narrower than the current catalog —
+  // widen them so week-detail day charts don't read nulls.
+  for (const key of Object.keys(next.hist)) {
+    const entry = next.hist[key];
+    if (entry && Array.isArray(entry.week) && entry.week.length === 7 &&
+        Array.isArray(entry.week[0]) && entry.week[0].length < width) {
+      entry.week = entry.week.map((day) => {
+        const grown = day.slice();
+        while (grown.length < width) grown.push(0);
+        return grown;
+      });
+    }
+  }
   const personal = Array.isArray(data.myDrinks) && data.myDrinks.length
     ? data.myDrinks
     : (Array.isArray(data.myOrder) ? data.myOrder : []);
